@@ -1,17 +1,18 @@
 #!/bin/bash
 
 
-# ./create_day_project.sh 1
+# ./create_day_project.sh <year> <day_number>
 
-if [ -z "$1" ]; then
-  echo "Usage: $0 <day_number>"
+if [ "$#" -ne 2 ]; then
+  echo "Usage: $0 <year> <day_number>"
   exit 1
 fi
 
-DAY=$(printf "day%02d" $1)
+YEAR=$1
+DAY=$(printf "day%02d" "$2")
 
-mkdir -p "$DAY"
-cd "$DAY"
+mkdir -p "$YEAR/$DAY"
+cd "$YEAR/$DAY"
 dotnet new console
 
 cat > Program.cs <<EOL
