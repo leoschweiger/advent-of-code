@@ -47,7 +47,6 @@ public static class Methods
                 values.Add(val);
             else
             {
-                System.Console.WriteLine(Operate(values, operation));
                 sum += Operate(values, operation);
                 values = new();
                 operation = "";
